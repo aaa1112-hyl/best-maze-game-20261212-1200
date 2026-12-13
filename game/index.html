@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Labyrinth — map the sunken archive</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>LUMEN LABYRINTH</h1>
+        <p>Chart the sunken archive by lantern light</p>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip level-chip"><span class="chip-label">LEVEL</span><strong id="hud-level">1 · Verdigris Archive</strong></div>
+      <div class="chip"><span class="chip-label">TIME</span><strong id="hud-time">00:00</strong></div>
+      <div class="chip"><span class="chip-label">STEPS</span><strong id="hud-steps">0</strong></div>
+      <div class="chip"><span class="chip-label">SCORE</span><strong id="hud-score">0</strong></div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="stage-wrap">
+      <div id="stage">
+        <canvas id="game-canvas" width="880" height="620"></canvas>
+        <div id="banner" class="hidden"></div>
+        <div id="overlay"></div>
+      </div>
+      <div id="objective-bar">
+        <span class="objective" id="obj-key"><i class="obj-dot key-dot"></i>Find the brass key</span>
+        <span class="objective-arrow">➜</span>
+        <span class="objective" id="obj-gate"><i class="obj-dot gate-dot"></i>Open the iron gate</span>
+        <span class="objective-arrow">➜</span>
+        <span class="objective" id="obj-exit"><i class="obj-dot exit-dot"></i>Reach the glowing EXIT</span>
+        <span id="objective-hint">WASD walk · click to auto-walk</span>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="map-panel">
+        <div class="panel-head">
+          <h2>YOUR MAP</h2>
+          <span id="map-percent">0% charted</span>
+        </div>
+        <canvas id="minimap" width="316" height="216"></canvas>
+        <div id="legend">
+          <span><i class="sw you"></i>You</span>
+          <span><i class="sw exit"></i>Exit</span>
+          <span><i class="sw key"></i>Key</span>
+          <span><i class="sw gem"></i>Gem</span>
+          <span><i class="sw oil"></i>Oil</span>
+          <span><i class="sw gate"></i>Gate</span>
+          <span><i class="sw wisp"></i>Wisp</span>
+          <span><i class="sw portal"></i>Portal</span>
+        </div>
+      </section>
+
+      <section class="panel" id="stats-panel">
+        <div class="stat"><span class="stat-label">◆ GEMS</span><strong id="hud-gems">0 / 0</strong></div>
+        <div class="stat"><span class="stat-label">KEY</span><strong id="hud-key">—</strong></div>
+        <div class="stat"><span class="stat-label">◎ COMPASS</span><strong id="hud-compass">—</strong></div>
+        <div class="stat"><span class="stat-label">PAR</span><strong id="hud-par">0 steps</strong></div>
+        <div class="oil-row">
+          <span class="stat-label">LANTERN OIL</span>
+          <div id="oil-track"><div id="oil-fill"></div></div>
+          <strong id="hud-oil">100%</strong>
+        </div>
+        <p id="oil-note">Oil burns as you explore. Wrong turns shrink your light — grab flasks to refill.</p>
+      </section>
+
+      <section class="panel" id="controls-panel">
+        <div class="dpad" aria-label="Move">
+          <button data-dir="up" title="Move up">▲</button>
+          <button data-dir="left" title="Move left">◀</button>
+          <button data-dir="down" title="Move down">▼</button>
+          <button data-dir="right" title="Move right">▶</button>
+        </div>
+        <div class="control-list">
+          <p><kbd>W A S D</kbd> / arrows — walk</p>
+          <p><kbd>Click</kbd> a corridor — auto-walk</p>
+          <p><kbd>P</kbd> pause · <kbd>H</kbd> help · <kbd>R</kbd> restart</p>
+          <div class="button-row">
+            <button id="btn-pause" class="small-btn">Pause</button>
+            <button id="btn-help" class="small-btn">Help</button>
+            <button id="btn-restart" class="small-btn">Restart</button>
+            <button id="btn-sound" class="small-btn">Sound: on</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
